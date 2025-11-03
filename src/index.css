@@ -1,0 +1,27 @@
+h1{
+  color:red;
+  background-color:yellow;
+  text-align: center;
+}
+h2{
+  color:blue;
+  background-color:pink;
+  text-align: right;
+}
+p{
+  color:orange;
+  background-color: black;
+  font-size: 40px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+}
+ol{
+  color:purple;
+  font-size: 20px; 
+  text-transform: uppercase;
+}
+ul{
+  color: aqua;
+  font-size: 20px;
+  list-style-type: square;
+}
