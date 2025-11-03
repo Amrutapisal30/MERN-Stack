@@ -1,0 +1,46 @@
+
+<h3 class="text-info">Pre defined pip example</h3>
+<p>Uppercase Pipe:-{{title | uppercase}}</p>
+<p>lowercase Pipe:-{{title | lowercase}}</p>
+<p>Todays Date:- {{todaydate |date }}</p>
+<p>Todays Date:- {{todaydate |date:'d/M/y' }}</p>
+<p>Indian Currency:- {{6789 |currency:'INR' }}</p>
+<p>Json value>-{{jsonval|json}}</p>
+<p>Slicing:- {{months|slice:1:4}}</p>
+
+<h3 class="text-info">parameterised Predefined pip example</h3>
+<p>Todays Date:- {{todaydate |date:'dd/MM/yy' }}</p>
+<p>Slicing:- {{months|slice:1:4}}</p>
+
+<h3 class="text-info">Chaining Predefined pip example</h3>
+<p>Kunals Birthday is:- {{todaydate|date|uppercase}}</p>
+<!-- 2  3 = 8 power of number-->
+
+<h3 class="text-info">user defined pip example</h3>
+<p>To find power:- {{2 |power:4}}</p>
+<hr>
+<table class="table table bordered w-50 bg-success text-white">
+    <tr>
+        <th>Name</th>
+        <th>country</th>
+        <th>Age</th>
+        <th>Reverse</th>
+        <th>length</th>
+
+
+    </tr>
+    <tr *ngFor="let i of person">
+        <td>{{i.name|genPipe:i.gender}}</td>
+        <td>{{i.country}}</td>
+        <td>{{i.age}}</td>
+        <td>{{i.name|reversep}}</td>
+        <td>{{i.name|lengthp}}</td>
+
+    </tr>
+
+</table>
+
+/*
+string reverse,string length
+
+*/

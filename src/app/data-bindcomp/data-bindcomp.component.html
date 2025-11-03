@@ -1,0 +1,44 @@
+<p>data-bindcomp works!</p>
+<div class="container">
+    <p [innerHTML]="str"></p>
+    <P>{{str}}</P>
+    <input type="text" [value]="txt" #t1><br><br>
+   <!-- <img [src]=imgPath height="300px" width="300px">-->
+  <!-- <button class="btn btn-primary" (click)="fun()">Click me</button>-->
+   <!-- button clicked event handling -event binding -->
+   <button class="btn btn-primary" (click)="fun(t1.value)">Click me</button>
+<br><br>
+</div>
+<div class="container">
+<input type="text" #n1><br><br><!--#n1 - is id-->
+<input type="text" #n2><br><br><!--button click-event register-->
+<button class="btn btn-warning m-3"(mouseout)="out()" (mouseover)="add(n1.value,n2.value)">Print Addition</button><br><br>
+<!-- To display data on brower-->
+<!--<p>Result :- {{res}}</p>-->
+
+<button class="btn btn-warning m-3"(mouseout)="out()" (mouseover)="sub(n1.value,n2.value)">Print Subtraction</button><br><br>
+<button class="btn btn-warning m-3"(mouseout)="out()" (mouseover)="mul(n1.value,n2.value)">Print Multiplication</button><br><br>
+
+<button class="btn btn-warning m-3"(mouseout)="out()" (mouseover)="div(n1.value,n2.value)">Print division</button><br><br>
+
+<h4>Result :- {{result}}</h4>
+</div>
+
+<div class="container">
+    <h2 class="text-primary">Two way Data binding</h2>
+    <input type="number" [(ngModel)]="txt1" ><br><br>
+<input type="number" [(ngModel)]="txt2" ><br><br>
+<p>Result:- {{txt1+txt2}}</p>
+</div>
+<!--
+
+Interview questions
+1)what is difference between ngClass and ngStyle
+2)what are diffferent ways to bind data from ts to template layer
+3)explain all types of data binding
+4)how to create property binding for textbox element and image element
+5)how to use switch case statement in angular.
+
+
+
+-->
