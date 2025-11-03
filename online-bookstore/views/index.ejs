@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Bookstore - Home</title>
+</head>
+<body>
+  <h1>Bookstore</h1>
+  <ul>
+    <% books.forEach(book => { %>
+      <li>
+        <h2><%= book.title %></h2>
+        <p>Author: <%= book.author %></p>
+        <p>Price: $<%= book.price.toFixed(2) %></p>
+        <a href="/books/<%= book.id %>">View Details</a>
+      </li>
+    <% }); %>
+  </ul>
+</body>
+</html>

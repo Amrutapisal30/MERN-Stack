@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+</head>
+<body>
+  <h1>Shopping Cart</h1>
+  <ul>
+    <% cart.forEach(item => { %>
+      <li>
+        <h2><%= item.title %></h2>
+        <p>Quantity: <%= item.quantity %></p>
+        <p>Subtotal: $<%= (item.price * item.quantity).toFixed(2) %></p>
+        <form action="/cart/remove" method="POST">
+          <input type="hidden" name="bookId" value="<%= item.bookId %>">
+          <button type="submit">Remove</button>
+        </form>
+      </li>
+    <% }); %>
+  </ul>
+  <p>Total: $<%= cart.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2) %></p>
+  <a href="/checkout">Proceed to Checkout</a>
+</body>
+</html>
