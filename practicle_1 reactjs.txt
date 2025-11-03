@@ -1,0 +1,2277 @@
+﻿How to install bootstrap
+
+npm install bootstrap
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min';----add  index.js
+
+npm install jquery popper.js
+
+import $ from 'jquery';
+import Popper from 'popper.js'; ... add index.js
+__________________________________________________________________________________
+React Fragment -
+
+JSX Expression -
+
+index.js -
+
+import  React rom 'react'
+import ReactDom from 'recat-dom';
+const fname="soham";
+
+ReactDOM.render(
+
+  <h1>My name is {fname}</h1>,document.getElementById("root")
+);
+
+      or
+{} --- expression synatx
+
+ReactDOM.render(
+   <>
+  <h1>My name is {fname}</h1>
+  <p>addition {2+3} </p>
+  <p>{Math.random()}
+  </>,
+  document.getElementById("root")
+);
+  
+_____________________________________________________________________________________
+Class Components -
+
+import React, { Component } from 'react';  
+class App extends Component{  
+   render(){  
+      return(  
+         <div>  
+            <h1>Welcome ITP</h1>  
+          <h2>Training Institutes</h2>  
+          <h1 className = "c1" >{25+20}</h1>  
+             
+         </div>  
+      );  
+   }  
+}  
+export default App;  
+
+__________________________________________________________________________________________
+JSX Styling -
+
+
+import React, { Component } from 'react';  
+class App extends Component{  
+   render(){  
+    var i = 10;  
+     var myStyle = {  
+         fontSize: 80,  
+         fontFamily: 'Courier',  
+         color: '#003300'  
+      }  
+      return (  
+         <div>  
+            <h1 style = {myStyle}>welcome to ITP</h1>  
+            <h1>{i == 1 ? 'True!' : 'False!'}</h1>  
+         </div>  
+      );  
+   }  
+}  
+export default App;  
+
+
+_________________________________________________________________________________________
+import React, { Component } from 'react';  
+class App extends React.Component {  
+   render() {  
+      return (  
+         <div>  
+            <First/>  
+            <Second/>  
+         </div>  
+      );  
+   }  
+}  
+class First extends React.Component {  
+   render() {  
+      return (  
+         <div>  
+            <h1>ITP</h1>  
+         </div>  
+      );  
+   }  
+}  
+class Second extends React.Component {  
+   render() {  
+      return (  
+         <div>  
+            <h2>www.ITP.com</h2>  
+            <p></p>  
+         </div>  
+      );  
+   }  
+}  
+export default App;  
+
+_____________________________________________________________________________________
+Template Literals -
+
+const fname ="";
+const lname ="";
+
+ReactDOM.render(
+   <>
+  <h1>{`My name is ${fname}  ${lname}`}</h1>
+  <p>addition {2+3} </p>
+  <p>{Math.random()}
+  </>,
+  document.getElementById("root")
+);
+  
+
+App.js -
+
+import Heading from './Heading';
+import Body from './Body';
+import Footer from './Footer';
+import React from 'react';
+import "./index.css";
+
+function App()
+{
+var d = new Date().toLocaleDateString();
+var t = new Date().toLocaleTimeString();
+var h = new Date(2023,4,6,22).getHours();
+var g ="";
+var newStyle={};
+if(h>=1 && h<11)
+{
+    g="Good Morning";
+    newStyle.color="Pink";
+    newStyle.fontWeight="bold";
+    newStyle.fontSize="30px";
+}
+else if(h>=12 && h<=16)
+{
+    g ="Good Afternoon";
+    newStyle.color="magenta";
+    newStyle.fontWeight="bold";
+    newStyle.fontSize="30px";
+}
+else if(h>=17 && h<=20)
+{
+    g="Good Evening";
+    newStyle.color="orange";
+    newStyle.fontWeight="bold";
+    newStyle.fontSize="30px";
+}
+else
+{
+    g= "Good Night";
+    newStyle.color="red";
+    newStyle.fontWeight="bold";
+    newStyle.fontSize="30px";
+}
+    return(
+      <>
+        <Heading />
+        <Body />
+        <h1 className='c1'>Today's Date :- {d} </h1>
+<h3 className='c1'>Today's Current Time :- {t} </h3>
+<p style={{color:'blue',textTransform:'uppercase',textIndent:'400px',fontSize:'30px'}}>Welcome to React App</p>
+<div className="c2">
+<h3>Hello Students, <span style={newStyle}>{g}</span></h3>
+    </div>    
+
+    <Footer />
+        </>
+    )
+}
+export default App;
+__________________________________________________________
+index.js
+
+import react from 'react';
+import reactdom from 'react-dom';
+import App from './App';
+
+reactdom.render(
+   <App />
+   
+   ,document.getElementById("root")
+)
+
+_________________________________________________________
+hedaing.jsx -
+
+import React from "react";
+
+function Heading(){
+   return <h1 style={{textAlign:'center',backgroundColor:'yellow'}}>Welcome to ITP</h1>;
+
+}
+export default Heading;
+
+_________________________________________________________
+Body.jsx
+
+import React from "react";
+
+function Body()
+{
+    return (
+        <>
+    <p style={{fontSize:'30px'}}>ITP is the best It training institute in Pune</p>
+    <h3>ITP Courses :-</h3>
+    <ol style={{fontFamily:'monosapce',fontSize:'20px'}}>
+     <li>C</li>
+     <li>C++</li>
+     <li>Java</li>
+    </ol>
+    </>
+    
+    );
+}
+export default Body;
+_________________________________________________________
+Footer.jsx
+
+import React from "react";
+
+function Footer()
+{
+    return <h1 style={{textAlign:'center',backgroundColor:'yellow'}}>Website is Developed By ITP</h1>
+}
+export default Footer;
+__________________________________________________________________________________________
+index.css
+
+.c1
+{
+  color:green;
+  background-color:yellow ;
+  text-align: center;
+}
+div .c2
+{
+  width:400px;
+  
+  height:60px;
+  border:4px solid greenyellow;
+  border-radius: 10px 20px 30px 40px;
+  padding:40px;
+  margin:auto;
+}
+div h3
+{
+  margin-left:100px;
+  color:palevioletred;
+}
+_________________________________________________________
+React Lists -
+
+import React from 'react';
+import ReactDOM from 'react-dom';
+ 
+const numbers = [1,2,3,4,5];
+ 
+const updatedNums = numbers.map((number)=>{
+    return <li>{number}</li>;
+});
+ 
+ReactDOM.render(
+    <ul>
+        {updatedNums}
+    </ul>,
+    document.getElementById('root')
+);
+
+_________________________________________________________________________________________
+
+Import and export -
+
+App.js(not create component)
+
+const youtuber ="Abc";
+const favprogram = "react js";
+
+function myName()
+{
+  let name ="abc"
+  return name;
+}
+function myNames()
+{
+  let names="hhh"
+  return names;
+}
+
+
+export default youtuber;
+export {favprogram,myName,myNames};
+
+index.js
+import youtuber,{favprogram,myName,myNames} from './App';  or import myfav from './App';
+                         or
+    import * as q from './App';
+    <ul>
+
+<li>{q.default}</li>  or <li>{myfav}</li> 
+<li>{q.favprogram}</li>
+<li>{q.myName()}</li>
+<li>{q.muNames()}</li>
+
+</ul>
+
+
+
+<ul>
+
+<li>{youtuber}</li>  or <li>{myfav}</li> 
+<li>{favprogram}</li>
+<li>{myName()}</li>
+<li>{muNames()}</li>
+
+</ul>
+
+
+
+________________________________________________________________________________
+Loop Array in React JS -
+
+import React from "react";
+
+export default function Clock()
+{
+
+    const myArray = ['Jack', 'Mary', 'John', 'Krish', 'Navin'];  
+    return(
+       <div>
+              
+           {myArray.map(name =>  {
+              return(
+              <p>{name}  </p>
+              )
+          })}
+
+         </div>
+      
+
+    )
+
+}
+_____________________________________________________________________
+Map Function in Class Component
+
+export default class App extends Component
+{
+   myArray =['Jack','Mary','Jo','Krish'];
+         
+       render(){
+        return(
+             <>
+            <Header />
+              <div>
+                 <ul>
+                    {
+                        this.myArray.map((e)=>{
+                          if (e.length>=3)
+                          {
+                            return <li>{e}</li>
+                          }
+                       
+                        })
+                    }
+                 </ul>
+              </div>
+                    
+              <Footer />
+                       
+             </>
+
+          )
+      }
+
+     }
+
+_____________________________________________________________________
+Loop through an Array of Objects in React -
+
+export default function App() {
+  const employees = [
+    {id: 1, name: 'Alice', country: 'Austria'},
+    {id: 2, name: 'Bob', country: 'Belgium'},
+    {id: 3, name: 'Carl', country: 'Canada'},
+    {id: 4, name: 'Dean', country: 'Denmark'},
+    {id: 5, name: 'Ethan', country: 'Egypt'},
+  ];
+
+  return (
+    <div>
+      {employees.map(employee => {
+        return (
+          <div key={employee.id}>
+            <h2>name: {employee.name}</h2>
+            <h2>country: {employee.country}</h2>
+
+            <hr />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+___________________________________________________________________________
+Return object in table format -
+
+import React from "react";
+import Header from "./Header";
+import Footer from "./Footer";
+import {uname,course,show} from './App'
+
+export default function Home()
+{
+ 
+  const employees =[
+    {
+      id:1 ,name:"Alice",country:"Australia"
+    },
+    {
+      id:2 ,name:"Bob",country:"Belgium"
+    },
+    {
+      id:3 ,name:"Carl",country:"Denmark"
+    },
+    {
+      id:4 ,name:"Rahul",country:"India"
+    }
+
+  ];
+      return(
+        <>
+        <table border={2} cellPadding={5}>
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Country</th>
+          </tr>
+          {
+            employees.map(e=>{
+              return(
+                <tr>
+                  <td>{e.id}</td>
+                  <td>{e.name}</td>
+                  <td>{e.country}</td>
+                </tr>
+              )
+            })
+          }
+        </table>    
+           
+        </>
+      
+      )
+  
+
+}
+
+
+
+
+______________________________________________________________________
+export default function App() {
+  const employees = [
+    {id: 1, name: 'Alice', country: 'Austria'},
+    {id: 2, name: 'Bob', country: 'Belgium'},
+    {id: 3, name: 'Carl', country: 'Canada'},
+    {id: 4, name: 'Dean', country: 'Denmark'},
+    {id: 5, name: 'Ethan', country: 'Egypt'},
+  ];
+
+  return (
+    <div>
+      {employees.map(employee => {
+        return (
+          <div key={employee.id}>
+            <h2>name: {employee.name}</h2>
+            <h2>country: {employee.country}</h2>
+
+            <hr />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+_________________________________________________________________________
+Loop through an Array of Objects using forEach() -
+
+export default function App() {
+  const employees = [
+    {id: 1, name: 'Alice', country: 'Austria'},
+    {id: 2, name: 'Bob', country: 'Belgium'},
+    {id: 3, name: 'Carl', country: 'Canada'},
+    {id: 4, name: 'Dean', country: 'Denmark'},
+    {id: 5, name: 'Ethan', country: 'Egypt'},
+  ];
+
+  const results = [];
+
+  employees.forEach(employee => {
+    results.push(
+      <div key={employee.id}>
+        <h2>name: {employee.name}</h2>
+        <h2>country: {employee.country}</h2>
+
+        <hr />
+      </div>,
+    );
+  });
+
+  return (
+    <div>
+      {results}
+    </div>
+  );
+}
+_________________________________________________________________________
+Loop through an Array of Objects using for...of -
+
+export default function App() {
+  const employees = [
+    {id: 1, name: 'Alice', country: 'Austria'},
+    {id: 2, name: 'Bob', country: 'Belgium'},
+    {id: 3, name: 'Carl', country: 'Canada'},
+    {id: 4, name: 'Dean', country: 'Denmark'},
+    {id: 5, name: 'Ethan', country: 'Egypt'},
+  ];
+
+  const results = [];
+
+  for (const employee of employees) {
+    results.push(
+      <div key={employee.id}>
+        <h2>name: {employee.name}</h2>
+        <h2>country: {employee.country}</h2>
+
+        <hr />
+      </div>,
+    );
+  }
+
+  return (
+    <div>
+      {results}
+    </div>
+  );
+}
+_________________________________________________________
+
+Loop through an Array of Objects in React 2nd Example-
+
+
+import "./App.css";
+import React from "react";
+
+//define the mock data with keys
+const courses = [
+
+  {
+    id: 0,
+    name: 'Full Stack Developement Program',
+    price: '89,999'
+  },
+
+  {
+
+    id: 1,
+    name: 'Python Automation Testing Program',
+    price: '64,999'
+  },
+
+  {
+    id: 2,
+    name: 'UI/UX Program',
+    price: '89,999'
+  }
+
+]
+
+function App() {
+
+  /* Mapping the courses into a new array of JSX nodes as arrayDataItems */
+
+  const arrayDataItems = courses.map(course => {
+     return(
+    <li key={course.id}>
+      <p>{course.name}</p>
+      <span>{course.price}</span>
+      <hr />
+    </li>
+    )
+  })
+
+  return (
+    <div className="container">
+      <div>
+        <h1>Render List/Array of Items with Key</h1>
+      </div>
+
+      {/* returning arrayDataItems wrapped in <ul> */}
+      <ul>{arrayDataItems}</ul>
+    </div>
+  );
+}
+
+export default App;
+
+App.css file (Optional)
+
+.container {
+  margin-left: 20px;
+}
+
+.container h1 {
+  color: green
+}
+
+.container li {
+  display: flex;
+  flex-direction: column;
+  font-size: 20px;
+  background-color: #35F543;
+  width: 400px;
+  color: white;
+  padding: 2px;
+  border-radius: 20px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+________________________________________________________________________________
+practicle 2 - send props in Functional component and export  and import module
+
+App.js - 
+
+import React from "react";
+import a,{sub,mul,div} from './cal';
+import Profile from "./Profile";
+import Profile1 from "./Profile1";
+
+
+export default function App()
+{
+    return(
+        <>
+        <h3>Sum :- {a(2,3)}</h3>
+        <h3>Sub:- {sub(4,5)}</h3>
+        <h3>Mul :- {mul(6,7)}</h3>
+        <h3>Div :- {div(20,10)}</h3>
+        <Profile />
+        {/* <Profile1 name ="Scott" sal ="34000" deptno="10" /> */}
+        <Profile1 info={{name:'Martin' ,sal:'36000',deptno:'30'}} />
+        {/* <Profile1 name ="Smith" sal ="44000" deptno="20" /> */}
+        </>
+
+    )
+}
+_________________________________________________________
+
+profile1.jsx
+
+export default function Profile1(props)
+{
+    return(
+     <>
+       <h1>Employee Name :- {props.info.name}</h1>
+       <h1>Salary :- {props.info.sal} </h1>
+       <h1>Deptno :- {props.info.deptno} </h1>
+       <hr></hr>
+       
+     </>
+
+    )
+
+}
+_________________________________________________________________________
+props in class based component -
+
+class Car extends React.Component {
+  render() {
+    return <h2>I am a {this.props.color} Car!</h2>;
+  }
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Car color="red"/>);
+___________________________________________________________________________________________
+Passing an entire object as a prop to a component -
+
+function Person({data}) {
+  return (
+    <div>
+      <h2>{data.name}</h2>
+      <h2>{data.age}</h2>
+      <h2>{data.country}</h2>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Person data={{name: 'Alice', age: 29, country: 'Austria'}} />
+    </div>
+  );
+}
+______________________________________________________________________________
+another way -
+
+function Person({data}) {
+  return (
+    <div>
+      <h2>{data.name}</h2>
+      <h2>{data.age}</h2>
+      <h2>{data.country}</h2>
+    </div>
+  );
+}
+
+export default function App() {
+  const obj = {name: 'Alice', age: 29, country: 'Austria'};
+
+  return (
+    <div>
+      <Person data={obj} />
+    </div>
+  );
+}
+
+___________________________________________________________________________
+Stateexample.jsx
+
+import {useState} from "react";
+
+const Event = () =>{
+    
+
+   //let info ="Welcome to my react APP";
+    const [info,setData] = useState(0)
+
+    function fun()
+    {
+        var t = document.getElementById("t1").value;
+
+        alert(t);
+       setData(info+1)
+       //alert(info);
+    }
+    console.log("_____________________")
+    return(
+    <div>
+        <input type="text" id="t1"></input>
+     <h1>Event Handling Example</h1>
+     <h1>{info}</h1>
+     <button onClick={fun}>Click Me</button>
+
+     </div>
+    )
+}
+
+export default Event;
+__________________________________________________________________________________________
+event handling in class component
+
+Import React, { Component } from ‘...react’
+class TestApp extends Component {
+    clickHandler() {
+        console.log(“clicked”)
+    }
+    render() {
+        return (
+            <div>
+                <button onClick={this.clickHandler}>Click me </button>
+            </div>
+        )
+    }
+}
+export default TestApp
+
+________________________________________________________________
+import React, { Component } from 'react';  
+class App extends React.Component {  
+    constructor(props) {  
+        super(props);  
+        this.state = {  
+            companyName: ''  
+        };  
+    }  
+    changeText(event) {  
+        this.setState({  
+            companyName: event.target.value  
+        });  
+    }  
+    render() {  
+        return (  
+            <div>  
+                <h2>Simple Event Example</h2>  
+                <label htmlFor="name">Enter company name: </label>  
+                <input type="text" id="companyName" onChange={this.changeText.bind(this)}/>  
+                <h4>You entered: { this.state.companyName }</h4>  
+            </div>  
+        );  
+    }  
+}  
+export default App;  
+_______________________________________________________________________________________________
+
+import React ,{useState} from "react";
+
+export default function App(){
+
+  const [txt,setTXT]= useState();
+
+function getData(e)
+{
+  console.log(txt);
+  e.preventDefault();
+}
+
+return(
+  <div>
+
+<form onSubmit={getData}>
+<input type="text" onChange={(e)=>setTXT(e.target.value)}></input>
+<button>Click me</button>
+
+</form>
+
+  </div>
+
+)
+
+______________________________________________________________________
+Conditional Rendering -
+
+function Greeting(props) {
+  const isLoggedIn = props.isLoggedIn;
+  if (isLoggedIn) {
+    return <UserGreeting />;
+  }
+  return <GuestGreeting />;
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root')); 
+
+root.render(
+  <Greeting isLoggedIn={false} />)
+
+______________________________________________________________________________________
+function Goal(props) {
+  const isGoal = props.isGoal;
+  return (
+    <>
+      { isGoal ? <comp1/> : <comp2/> }
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Goal isGoal={false} />);
+
+_________________________________________________________________________________________
+function Food(props) {
+  return <li>I am a { props.val }</li>;
+}
+
+function Grocery() {
+  const food = ['Dosa', 'Idli', 'Uttapa'];
+  return (
+    <>
+     
+      <ul>
+        {food.map((f) => <Food val={f} />)}
+      </ul>
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Grocery />)
+
+
+_______________________________________________________________________________________________
+import React ,{useState} from "react";
+import User from './User'
+import Guest from './Guest'
+
+export default function App(){
+
+const [state,setData] = useState(true);
+
+function Login()
+ {
+   setData(false)
+ }
+ function logout()
+  {
+   setData(true)
+  }
+
+      if (state)
+       {
+          return <User clickData={Login} />; 
+
+       }
+       else
+       {
+         return <Guest clickData={logout} />
+       }
+ return(
+
+ )
+        
+  
+}
+
+_________________________________________________________________________________________
+User.js
+
+export default function User(props)
+{
+    return(
+<>
+
+        <h1>Welcome Back</h1>
+        <button onClick={props.clickData}>Log Out</button>
+        </>
+    )
+}
+___________________________________________________________________________________________-
+Guest.js
+
+export default function Guest(props)
+{
+    return(
+<>
+
+        <h1>WElcome</h1>
+        <h1>Sign Up</h1>
+        <button onClick={props.clickData}>Log in</button>
+        </>
+    )
+}
+______________________________________________________________________________________________
+Digital Clock -
+
+Clock.js -
+
+import React,{useState} from 'react'
+export default function Clock()
+{
+
+    let newTime = new Date().toLocaleTimeString();
+    const [ctime,setTime] = useState(newTime);
+
+    function updateTime()
+    {
+        newTime = new Date().toLocaleTimeString()
+        setTime(newTime);
+    }
+
+    setInterval(updateTime,1000);
+    return(
+        <>
+           <h1>Digital Clock</h1>
+
+           <h3>{ctime}</h3>
+
+        </>
+    )
+
+
+
+}
+
+___________________________________________________________________________________________
+App.js
+
+import React ,{useState} from "react";
+import Clock from "./Clock";
+
+export default function App(){
+  return    <Clock />
+         
+    
+  }
+
+___________________________________________________________________________________________
+ //How to use object in state using spread operator
+
+useStateObject =()=>{
+
+     const [myObject,setmyObject] = useSate({
+        name:"Abc",age:23,marks:45
+          });
+   function changeObject()
+
+   {
+       setmyObject({...myObject,myName:"PQR"});
+   }
+  return(
+
+    <div>
+        <h1>>Name :-{myObject.name} and Age :- {myObject.age} and Marks :-{myObject.marks}
+   <button onClick={changeObject}>Update</button>
+    </div>
+   )
+}
+ 
+ 
+ ___________________________________________________________________________
+ form validation  -
+
+import React from "react";
+import { useState } from "react";
+import './index.css';
+
+export default function App()
+{
+  
+  ___________________________________
+import React ,{Component, useState} from "react";
+import User from './User'
+import Guest from './Guest'
+import './index.css'
+export default function App()
+{
+  const [txt,setTxt] = useState();
+  const [err,setErr] = useState();
+  const [chk,setChk] = useState(true);
+   let len=0;
+   function formHandler(e)
+   {
+       e.preventDefault();
+       if(len<3)
+       {
+        alert("Please fill correct data");
+       }
+       else
+       {
+        alert("all correct")
+       }
+   }
+
+   function checkHandler(e)
+   {
+    let status = e.target.checked;
+    if(status==false)
+    {
+       setChk(true);
+    }
+    else
+    {
+      setChk(false);
+    }
+   }
+   function textHandler(e)
+   {
+      len = e.target.value.length;
+      if(len<3)
+      {
+        setErr(true)
+      }
+      else
+      {
+        setErr(false)
+      }
+   }
+     return(
+      <div style={{marginLeft:'350px',marginTop:'70px'}}>
+      <form onSubmit={formHandler}>
+      <input type="text" placeholder="Enter Name" onChange={textHandler}></input> {err ? <span>Invalid name</span>:""}<br></br><br></br>
+      <input type="text" placeholder="Enter Password"></input><br></br><br></br>
+
+      <input type="checkbox" onChange={checkHandler} />I Accept terms and conditions {chk?<span>select</span>:""} <br></br>
+      <br></br><button type="submit">Submit</button>
+
+      </form>
+
+      </div>
+     )
+}
+   
+//    const [status,setStatus]=useState(0);
+//    function signup()
+//    {
+//       setStatus(1)
+//    }
+//    function login()
+//    {
+//       setStatus(2)
+//    }
+//    function logout()
+//    {
+//       setStatus(3)
+//    }
+//    if(status==2)
+//    {
+//       return <User clickData={logout} />
+//    }
+//    else if(status==1)
+//    {
+//       return <Guest clickData={logout} />
+//    }
+//    else
+//    return(
+//       <>
+//       <h1>Welcome to front Page</h1>
+//       <button onClick={login}>Login</button>
+//       <button onClick={signup}>Signup</button>
+//       </>
+//    )
+      
+  ______________________________________________________________________________
+Form Handling by s-
+
+const [userRegistration,setuserRegisatrtion] =usestate({
+     username:"",
+     email:"",
+     phone:"",
+     password:""
+
+});
+
+const [records,setRecords]= useState([]);
+
+const handleInput=(e)=>{
+  const name = e.target.name;
+  const value = e.target.value;
+  console.log(name,value)
+  setuserRegisatrtion({...userRegistration,[name]:value})
+
+}
+const handleSubmit =(e)=>{
+
+  e.preventDefault();
+  const newRecord ={...userRegistration,id:new Date().getTime().toString()}
+  console.log(records);
+  setRecords([...records,newRecord]);
+ // console.log(records);
+ setuserRegisatrtion({username:"",email:"",phone:"",password:""});
+
+}
+
+
+return(
+<>
+    <form action="" onSubmit={handleSubmit}>
+    <div>
+      <input type="text"  name="username"  onChange={handleInput}>
+      <input type="text"  name="email"  onChange={handleInput}
+      <input type="text"  name="password"  onChange={handleInput}
+      <input type="submit" value="submit" />
+    </div>
+    </form>
+    <div>
+    {
+      records.map((curItem)=>{
+        return(
+          <div>
+            <p>{curItem.username}</p>
+            <p>{curItem.email}</p>
+            <p>{curItem.phone}</p>
+            <p>{curItem.password}</p>
+            
+          </div>
+        )
+
+      })
+    }
+    </div>
+</>
+
+)
+
+
+
+
+__________________________________________________________________________________________
+ form validation by s -
+
+ function form()
+ {
+  const data ={name:"",email:"",password:""};
+  const [inputData,setInputData] = useState(data)
+ const [flag,setFlag] = useSate(false);
+
+   useEffect(()=>{   // rerender 
+
+    console.log("Registered");
+   },[flag])
+
+   function handleData()
+   {
+    setInputData({...inputData,[e.target.name]:e.target.value})
+     console.log(inputData)
+   }
+
+   function handleSubmit(e)
+   {
+     e.preventDefault();
+     if(!inputData.name || !inputData.email || !inputData.password)
+     {
+        alert("All fileds are Manadatory")
+     }
+     else{
+       setFlag(true)
+     }
+   }
+
+ }
+  
+ return(
+  <>
+    <pre>{(flag)?<h2 className=''ui-define'>Hello {inputData.name}, You have Registered successfully:""}</pre>
+     <form className="container" onSubmit={handleSubmit}>
+     <div class="header">
+      <h1>Registartion Form</h1>
+      </div>
+       <div>
+      <input type="text" name="name" value={inputData.name} onChange={handleData}>
+       </div>
+         <div>
+      <input type="text" name="email" value={inputData.email}  onChange={handleData}>
+       </div>
+         <div>
+      <input type="text" name="password" value={inputData.password}  onChange={handleData}>
+       </div>
+         <div>
+      <button type="submit">Submit</button>
+       </div>
+
+ )
+ 
+ _______________________________________________________________________________________
+ import React from "react";
+import { Button,Alert,Card,Table} from 'react-bootstrap';
+import Guest from './Guest'
+
+export default function App()
+{
+
+  const student=[
+
+    {
+      name:"hh",age:"23"
+    },
+    {
+      name:"jj",age:45
+    }
+  ]
+  return(
+    <div>
+      <table>
+      {student.map(employee => {
+        return (
+         <Guest data={employee} />
+        );
+      })}
+      </table>
+      </div>
+
+  )
+    }
+ _____________________________________________________________________
+ Guest.js
+
+ export default function Guest(props)
+{
+    return(
+<>
+     <p>{props.data.name} {props.data.age}</p>
+
+        </>
+    )
+}
+
+___________________________________________________________________________________________________
+UseEffect Hook Example - perform side effect task - setInterval,data fetching,setTimeout,dom updation
+
+
+import { useState,useEffect ,useRef} from "react";
+
+export default function HookFun()
+{
+    const [count,setCount] = useState(0);
+    const [data ,setData] = useState(0);
+
+      useEffect(()=>{
+       
+        console.log("Component mount ");
+
+    },[data])
+              or
+    useEffect(()=>{
+       
+        console.log("Component mount ");
+
+    },[])
+
+    function increment()
+    {
+        setCount(count+1)
+    }
+    function increment1()
+    {
+        setData(data+1)
+    }
+    return(
+
+        <div>
+        <h3>Button Clicked {count} times</h3><br></br>
+        <button onClick={increment}>Update Count</button> 
+        <button onClick={increment1}>Update Data</button> 
+
+        </div>
+    )
+}
+_________________________________________________________________________
+UseREf Example - Manipulate Dom
+import {useRef} from 'react';
+
+function App()
+{
+  const refElement = useRef("");
+  console.log(refElement)
+  const [name,setname]=useSate("soham");
+
+   function reset()
+   {
+    setName("");
+    refElement.current.focus()
+    
+   }
+   function handleInput()
+   {
+    refElement.current.style.color="blue"
+    refElement.current.value="Ram";
+   }
+
+  return(
+   <>
+
+      <h1>Learnning usefref</h1>
+      <input ref={refElement} type="text" value={name} onChange={(e)=>setName(e.target.value)} />
+     <button onClick={reset}>Reset</button>
+     <button onClick={handleInput}>Handle Input</button>
+   </>
+
+  )
+
+
+}
+
+       
+   
+_______________________________________________________________________________
+
+useContext Hook -
+
+App.js
+
+import React,{createContext} from "react";
+import ChildA from './ChildA';
+
+const data = createContext();
+const data1 = createContext();
+export default function App()
+{
+
+const name="Soham";
+const age=23;
+
+return(
+
+  <data.Provider value={name} >
+    <data1.Provider value={age}>
+  <ChildA />
+  </data1.Provider>
+  </data.Provider>
+ 
+)
+}
+
+export {data,data1}
+
+ChildA.js -
+function ChildA()
+{
+  return(
+
+    <ChildB />
+  )
+}
+export default ChildA;
+
+ChildB.js -
+function ChildB()
+{
+  return(
+
+    <Childc />
+  )
+}
+export default ChildB;
+________________________________________________________________________-
+ChildC.js
+
+import { useContext } from 'react';
+import {data,data1} from './App';
+
+export default function ChildC()
+{
+
+    const name = useContext(data);
+    const age = useContext(data1);
+    return(
+
+     <div>
+
+        <p>My name is {name} and age is {age}</p>
+     </div>
+    )
+}
+
+_________________________________________________________________________
+ useReducer Hook -is a react hook used for state management.
+ Alternative of useState() hook
+ preferable for complex state management logic.
+
+
+ import React,{createContext, useReducer} from "react";
+
+const initialstate =0;
+function reducer(state,action)
+{
+   if(action.type=='incre')
+   {
+    return state+1;
+   }
+   else
+   {
+    return state-1;
+   }
+}
+export default function App()
+{
+  const [state,dispatch] = useReducer(reducer(current state,action),initialstate);
+  return(
+
+  <div>
+    <p>{state}</p>
+<button onClick={()=>dispatch({type:'incre'})}>increment</button>
+
+<button onClick={()=>dispatch({type:'decre'})}>decrement</button>
+    </div>
+  )
+  
+
+  
+}
+___________________________________________________________________     
+      
+ Routing in React
+
+ Routing is a process in which a user is directed to different pages based on their action or request. ReactJS Router is mainly used for developing Single Page Web Applications. React Router is used to define multiple routes in the application. When a user types a specific URL into the browser, and if this URL path matches any 'route' inside the router file, the user will be redirected to that particular route.
+
+
+ Components in React Router -
+
+There are two types of router components:
+
+<BrowserRouter>: It is used for handling the dynamic URL.
+<HashRouter>: It is used for handling the static request.    
+   
+   
+
+ What is Route? -
+
+It is used to define and render component based on the specified path. It will accept components and render to define what should be rendered.
+
+
+Adding Navigation using Link component -
+
+Sometimes, we want to need multiple links on a single page. When we click on any of that particular Link, it should load that page which is associated with that path without reloading the web page. To do this, we need to import <Link> component in the index.js file.
+
+react-router-dom -  install -- npm install --save react-router-dom
+
+React Router Installation -
+
+React contains three different packages for routing. These are:
+
+react-router: It provides the core routing components and functions for the React Router applications.
+
+react-router-native: It is used for mobile applications.
+
+react-router-dom: It is used for web applications design.
+
+Example -
+
+Layout.js 
+
+import { Outlet, Link } from "react-router-dom";
+
+const Layout = () => {
+  return (
+    <>
+      <nav>
+        <ul>
+          <li>
+            <Link to="/about">About</Link>
+          </li>
+          <li>
+            <Link to="/blog">Blogs</Link>
+          </li>
+          
+        </ul>
+      </nav>
+
+      
+
+     
+    </>
+  )
+};
+
+export default Layout;
+
+___________________________________________________________________
+About.js
+
+import { Link } from "react-router-dom";
+const About = () => {
+    return(
+     <>
+     <nav>
+        <ul>
+          <li>
+            <Link to="/about">About</Link>
+          </li>
+          <li>
+            <Link to="/blog">Blogs</Link>
+          </li>
+          
+        </ul>
+      </nav>
+      <header>
+        <h1>About Page</h1>
+      </header>
+     
+     </>
+
+    )
+  };
+  
+  export default About;
+  _____________________________________________________________________
+  Blog.js
+
+  const Blog = () => {
+    return <h1>Blog Articles</h1>;
+  };
+  
+  export default Blog;
+
+  ___________________________________________________________________
+
+  User.js
+
+  import { Link, useParams } from "react-router-dom";
+
+const User = () => {
+  let {id} = useParams();
+  console.log(useParams)
+  return(
+     <>
+       <h1>User Id : {id}</h1>
+       <Link to="/">Back</Link>
+     </>
+
+  )
+};
+
+export default User;
+
+___________________________________________________________________
+
+App.js
+
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+imporFeatures of JavaScript
+There are following features of JavaScript:
+
+All popular web browsers support JavaScript as they provide built-in execution environments.
+JavaScript follows the syntax and structure of the C programming language. Thus, it is a structured programming language.
+JavaScript is a weakly typed language, where certain types are implicitly cast (depending on the operation).
+JavaScript is an object-oriented programming language that uses prototypes rather than using classes for inheritance.
+It is a light-weighted and interpreted language.
+It is a case-sensitive language.
+JavaScript is supportable in several operating systems including, Windows, macOS, etc.
+It provides good control to the users over the web browsers.t './index.css';
+import Layout from "./pages/Layout";
+import About from "./pages/About";
+import User from "./pages/User";
+
+import Blog from "./pages/Blog";
+export default function App()
+{
+    return(
+       <>
+       
+       <BrowserRouter>
+       <Routes>
+        <Route path="/" element={<Layout /> } />
+        <Route path="/about" element={<About />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/user/:id" element={<User />} />   
+     
+       </Routes>
+       </BrowserRouter>
+       </>
+   
+    )
+}  
+
+___________________________________________________________________________
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
+const Hello = () => {
+  const navigate = useNavigate();
+  const handleClick = () => navigate('/goodbye');
+
+  return (
+    <button type="button" onClick={handleClick}>
+      Goodbye
+    </button>
+  );
+};
+
+export default Hello;
+
+____________________________________________________________________
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Home from "./compo/home";
+import About from "./compo/about";
+import Login from "./compo/login";
+import "./styles.css";
+const App = () => {
+  return (
+    <Router>
+      <div className="container">
+        <Link to="/home">Home</Link>
+        <Link to="/about">About</Link>
+        <Link to="/login">Login</Link>
+      </div>
+      <Routes>
+        <Route path="/home" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/login/:name" element={<Login />} />
+      </Routes>
+    </Router>
+  );
+};
+export default App;
+
+Login Component
+
+import { useParams } from "react-router-dom";
+
+const Login = () => {
+  let { name } = useParams();
+
+  return <h1>i am {name ? <b>{name}</b> : "login"}</h1>;
+};
+export default Login;
+____________________________________________________________________
+
+
+______________________________________________________________________________
+How To Fetch API Call Using JSON Server-
+
+Step 1 
+
+Create a React project setup using the below commands or however, you create your React app. 
+
+npm create-react-app projectname
+
+Step 2 -  npm install Json-server 
+
+Step 3 - Create a sample JSON file with data 
+
+create a JSON file db.json inside my newly created project 
+
+db.json -
+
+{
+    "posts": [{
+        "id": 1,
+        "name": "Satheesh",
+        "email": "Sat@mail.com",
+        "adderss": "South street"
+    }, {
+        "id": 2,
+        "name": "John",
+        "email": "john@mail.com",
+        "adderss": "North street"
+    }, {
+        "id": 3,
+        "name": "Robert",
+        "email": "robert@mail.com",
+        "adderss": "East street"
+    }, {
+        "id": 4,
+        "name": "Mani",
+        "email": "mani@mail.com",
+        "adderss": "West street"
+    }],
+    "comments": [{
+        "id": 1,
+        "body": "some comment",
+        "postId": 1
+    }],
+    "profile": {
+        "name": "typicode"
+    }
+}
+
+Step 4 - Running the server
+
+json-server –-watch db.json --port 4000
+
+
+Step 5 - Fetch API
+
+________________________________________________________________________________________
+
+Get Api Calling -
+
+app.js
+
+import React, {useEffect,useState} from 'react'
+
+function App()
+{
+  const [data,setData] = useState([])
+  useEffect(()=>{
+    fetch("http://localhost:8000/posts").then((result)=>{
+      result.json().then((resp)=>{
+        console.log("result",resp)
+        setData(resp)
+      })
+    })
+
+  },[])
+  console.log(data)
+ 
+  return (
+    <>
+    <div className="App">
+     <h1>Get Api Call</h1>
+     <table border="3" cellpadding="5">
+     <tr>
+    
+     <td>User Name</td>
+     <td>Title</td>
+     <td>Email</td>
+     </tr>
+        
+        {data.map(item => {
+          return (
+            <tr>
+            
+              <td> {item.uname}</td>
+              <td> {item.title}</td>
+              <td>country: {item.email}</td>
+            
+            </tr>
+          );
+        })}
+        </table>
+        </div>
+        </>
+        )
+}
+export default App;
+___________________________________________________________________________________
+
+Post Api -
+App.js
+
+import logo from './logo.svg';
+import './App.css';
+import React, {useState,useEffect} from 'react';
+export default function App()
+{
+  const [uname,setName] = useState("");
+  const [title,setTitle] = useState("");
+  const [email,setEmail] = useState("");
+  function saveUser(e)
+  {
+    e.preventDefault();
+    console.log({uname,title,email});
+    const data ={uname,title,email};
+    fetch("http://localhost:8000/posts",{
+      method:'POST',        
+        headers:{
+          'Accept':'application/json',
+          'content-type':'application/json'
+        },
+        body:JSON.stringify(data)
+    }).then((res)=>{
+
+      alert("saved data successfully")
+    }).catch((err)=>{
+      console.log(err.message)
+    })
+        
+  }
+  return(
+   <>
+   <form onSubmit={saveUser} >
+
+    <input type="text" value={uname} onChange={(e)=>{setName(e.target.value)}} name="uname" /><br></br>
+    <input type="text" value={title} onChange={(e)=>{setTitle(e.target.value)}} name="title" /><br></br>
+    <input type="text" value={email} onChange={(e)=>{setEmail(e.target.value)}} name="email" /><br></br>
+    <button type="submit" >Save New User</button>
+   </form>
+   </>
+
+  )
+
+
+}
+_____________________________________________________________________________________
+
+Delete Api --
+
+useEffect(()=>{
+getList()
+
+},[])
+
+function getList()
+{
+  fetch("http://localhost:4000/posts").then((result)=>{
+      result.json().then((resp)=>{
+        console.log("result",resp)
+        setData(resp)
+      })
+    })
+}
+function deleteUser(id)
+  {
+    fetch(`http://localhost:4000/posts/${id}`,{
+     method:'DELETE'
+
+    }).then((result)=>{
+      result.json().then((resp)=>{
+        console.log(resp)
+        getList()
+      })
+    })
+  }
+_________________________________________________________________________________________
+
+
+Prefilled form data -
+
+function App()
+{
+  const [data,setData] = useState([])
+  const [name,setName] = useState("");
+  const [email,setEmail] = useState("");
+  const [mobile,setMobile] = useState("");
+
+function getList()
+{
+  fetch("http://localhost:8000/posts").then((result)=>{
+      result.json().then((resp)=>{
+        console.log("result",resp)
+        setData(resp)
+        setName(resp[0].name)
+        setEmail(resp[0].email)
+        setMobile(resp[0].mobile)
+      })
+    })
+}
+function selectUser(id)
+{
+  //console.log(id)
+   console.warn(data[id-1])
+   setName(data[id-1].name)
+   setEmail(data[id-1].email)
+   setMobile(data[id-1].mobile)
+
+}
+return(
+  <div className="App">
+     <h1>Delete User Api Call</h1>
+     <table border="1" style={{float:'left'}}>
+     <tr>
+     <td>Id</td>
+     <td>Name</td>
+     <td>Email</td>
+     </tr>
+     {
+      data.map((item)=>
+      <tr>
+      <td>{item.userId}</td>
+      <td>{item.name}</td>
+      <td>{item.email}</td>
+      <td><button onClick={()=>deleteUser(item.id)}Delete</button></td>
+      <td><button onClick={()=>selectUser(item.id)}Update</button></td>
+      
+      </tr>
+      )
+     }
+     </table>
+
+     <div>
+
+    <input type="text" value={name} /><br><br>
+    <input type="text" value={email} /><br><br>
+    <input type="text" value={mobile} /><br><br>
+    
+     </div>
+
+)
+}
+
+______________________________________________________________________________
+Update Data with API - Put method
+
+function App()
+{
+  const [data,setData] = useState([])
+  const [name,setName] = useState("");
+  const [email,setEmail] = useState("");
+  const [mobile,setMobile] = useState("");
+  const [userId,setUserId]= useState(null)
+function getList()
+{
+  fetch("http://localhost:8000/posts").then((result)=>{
+      result.json().then((resp)=>{
+        console.log("result",resp)
+        setData(resp)
+        setName(resp[0].name)
+        setEmail(resp[0].email)
+        setMobile(resp[0].mobile)
+      })
+    })
+}
+function selectUser(id)
+{
+  //console.log(id)
+   console.warn(data[id-1])
+   setName(data[id-1].name)
+   setEmail(data[id-1].email)
+   setMobile(data[id-1].mobile)
+   setUsetId(data[id-1].id)
+}
+function updateUser()
+{
+  //console.log(name,email,mobile,userId)
+  let item ={name,email,mobile,userId}
+  fetch(`http://localhost:4000/posts/${userId}`,{
+     method:'PUT',
+     headers:{
+      'Accept':'application/json',
+      'Content':'application/json'
+     },
+     body:JSON.stringify()
+
+    }).then((result)=>{
+      result.json().then((resp)=>{
+        console.log(resp)
+        getList()
+      })
+    })
+  
+}
+return(
+  <div className="App">
+     <h1>Delete User Api Call</h1>
+     <table border="1" style={{float:'left'}}>
+     <tr>
+     <td>Id</td>
+     <td>Name</td>
+     <td>Email</td>
+     </tr>
+     {
+      data.map((item)=>
+      <tr>
+      <td>{item.userId}</td>
+      <td>{item.name}</td>
+      <td>{item.email}</td>
+      <td><button onClick={()=>deleteUser(item.id)}Delete</button></td>
+      <td><button onClick={()=>selectUser(item.id)}Update</button></td>
+      
+      </tr>
+      )
+     }
+     </table>
+
+     <div>
+
+    <input type="text" value={name} onChange={(e)=>setName(e.target.value)}/><br></br>
+    <input type="text" value={email} onChange={(e)=>setEmail(e.target.value)}/><br></br>
+    <input type="text" value={mobile} onChange={(e)=>setMobile(e.target.value)}/><br></br>
+    <button onClick={updateUser}>Update User</button>
+     </div>
+
+)
+}
+
+_____________________________________________________________________
+
+complete Crud Json server APi -
+
+import React, {useState,useEffect} from 'react';
+
+export default function App()
+{
+  const [data,setData] = useState([])
+  const [uname,setName] = useState("");
+  const [title,setTitle] = useState("");
+  const [email,setEmail] = useState("");
+  const [userId,setUserId]=useState(null)
+  useEffect(()=>{
+    getList();
+
+  },[])
+
+function getList()
+{
+  fetch("http://localhost:8000/posts").then((result)=>{
+      result.json().then((resp)=>{
+        console.log("result",resp)
+        setData(resp)
+        setName(resp[0].uname)
+        setTitle(resp[0].title)
+        setEmail(resp[0].email)
+        setUserId(resp[0].id)
+      })
+    })
+}
+function selectUser(id)
+{
+  console.log(id)
+  let item = data[id-1];
+ // console.log(item.uname);
+  //console.warn(data[id-1])
+   setName(item.uname)
+   setTitle(item.title)
+   setEmail(item.email)
+   setUserId(item.id)
+}
+
+function deleteUser(id)
+  {
+    fetch(`http://localhost:8000/posts/${id}`,{
+     method:'DELETE'
+
+    }).then((result)=>{
+      result.json().then((resp)=>{
+        console.log(resp)
+        getList()
+      })
+    })
+  }
+  function updateUser()
+  {
+    console.log(uname,title,email,userId)
+   let item ={userId,uname,title,email}
+    fetch(`http://localhost:8000/posts/${userId}`,{
+       method:'PUT',
+       headers:{
+        'Accept':'application/json',
+        'Content':'application/json'
+       },
+       body:JSON.stringify(item)
+  
+      }).then((result)=>{
+        result.json().then((resp)=>{
+          console.log(resp)
+          getList()
+        })
+      })
+    
+  }
+
+return(
+  
+  <div>
+     <h1>Delete User Api Call</h1>
+     <table border="3" cellpadding="5" style={{float:"left"}}>
+     <tr>
+    
+     <td>User Name</td>
+     <td>Title</td>
+     <td>Email</td>
+     
+     </tr>
+        
+        {data.map(item => {
+          return (
+            <tr>
+            
+              <td> {item.uname}</td>
+              <td> {item.title}</td>
+              <td> {item.email}</td>
+              <td><button onClick={()=>deleteUser(item.id)}>Delete</button></td>
+              <td><button onClick={()=>selectUser(item.id)}>Update</button></td>
+            
+            </tr>
+          );
+        })}
+        </table>
+        
+  <div>
+    <input type="text" value={uname} onChange={(e)=>setName(e.target.value)} /><br></br>
+    <input type="text" value={title} onChange={(e)=>setTitle(e.target.value)}/><br></br>
+    <input type="text" value={email} onChange={(e)=>setEmail(e.target.value)}/><br></br>
+    <button class="btn btn-success" onClick={updateUser}>Update User</button>
+  </div>
+
+ </div>
+
+)
+}
+
+_________________________________________________________
+import React, { Component } from 'react'
+
+export default class ArrayMap extends Component {
+  
+  // myArray =["John","Scott","Blake","Martin","Smith","Joe","Harry"];
+
+  People=[
+    {
+      id:1,
+      name:"Rahul",
+      country:"India",
+      Job :"Manager",
+      Salary:80000
+    },
+    {
+      id:2,
+      name:"Smith",
+      country:"US",
+      Job :"Admin",
+      Salary:20000
+    },
+    {
+      id:3,
+      name:"Harry",
+      country:"UK",
+      Job :"HR",
+      Salary:67000
+    },
+    {
+      id:4,
+      name:"Amol",
+      country:"India",
+      Job :"Sales",
+      Salary:34000
+    },
+    {
+      id:5,
+      name:"Joe",
+      country:"US",
+      Job :"Engineer",
+      Salary:78888
+    }
+
+  ]
+  
+  render() {
+      return (
+      <div>
+        <>
+        <table align='center' class="table table-bordered w-50">
+          <thead>
+          <tr>
+             <th>ID</th>
+             <th>Name</th>
+             <th>Country</th>  
+             <th>Job</th>
+             <th>Salary</th>
+          </tr>
+          </thead>
+          <tbody>
+        {
+          this.People.map((e)=>{
+          return(
+            <tr>
+              <td>{e.id}</td>
+              <td>{e.name}</td>
+              <td>{e.country}</td>
+              <td>{e.Job}</td>
+              <td>{e.Salary}</td>
+            </tr>
+          )
+          })
+       }
+        </tbody>
+       </table>
+       </>
+       </div>
+    )
+  }
+}
+useRef- is use to change style of textbox
+is used for DOM Manipulation
+import React, { useState ,useRef} from 'react'
+
+function UseRefComp() {
+    const refElement=useRef();
+    const [txt,setTxt]=useState();
+    function handleStyle()
+    {
+        refElement.current.style.color='red';
+        refElement.current.style.backgroundColor="yellow";
+        refElement.current.style.fontFamily='monspace'
+    }
+    function resetHandler()
+    {
+        setTxt("")
+    }
+  return (
+    <>
+    <input type="text" ref={refElement} onChange={(e)=>setTxt(e.target.value)}></input><br></br><br></br>
+    <button onClick={handleStyle}>Change style of text</button>
+    <input type="reset" onClick={resetHandler}></input>
+    </>
+  )
+}
+
+export default UseRefComp
+//useREF-dom manipulation   -dom
+
+
+useContextApp-
+
+App component
+
+A component
+
+B component
+
+C component 
+
+
+

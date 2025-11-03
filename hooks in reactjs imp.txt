@@ -1,0 +1,390 @@
+
+
+improve performance of react application.it is performance optimization hook.
+function mul(a,b)
+{
+
+return a*b;
+
+}
+mul(3,4)  --cache
+mul(5,6)
+mul(7,8)0
+it stores data in cache and return answer to it.
+=============
+
+
+import React, { useState } from 'react'
+
+function App() {
+  const [add,setAdd]=useState(0);
+  const [sub,setSub]=useState(50);
+   function multivalue()
+   {
+    console.log("****")
+    return add*10;
+   }
+  return (
+    <div>
+      <h2>Use Memo example</h2>
+      <h2>{multivalue()}</h2>
+      <h3>{add}</h3>
+      <h3>{sub}</h3>
+      <button onClick={()=>setAdd(add+1)}>Addition</button>
+      <button onClick={()=>setSub(sub-1)}>Subtraction</button>
+
+    </div>
+  )
+}
+
+export default App
+===============
+import React, { useState } from 'react'
+import { useMemo } from 'react';
+
+function App() {
+  const [add,setAdd]=useState(0);
+  const [sub,setSub]=useState(50);
+  //  function multivalue()
+  //  {
+  //   console.log("****")
+  //   return add*10;
+  //  }
+  //useMemo -return value
+  const Mulval=useMemo(()=>{
+    console.log("****")
+    return add*10;
+  },[add])//[]-only first time executes--- single time load ho jaye
+  return (
+    <div>
+      <h2>Use Memo example</h2>
+      {/* <h2>{multivalue()}</h2> */}
+      <h2>{Mulval}</h2>
+      <h3>{sub}</h3>
+      <button onClick={()=>setAdd(add+1)}>Addition</button>
+      <button onClick={()=>setSub(sub-1)}>Subtraction</button>
+
+    </div>
+  )
+}
+
+export default App
+==================
+useMemo returns  memorized value and useCallback returns a memorized function.this can improve performance.
+Usecallback  examples
+
+import React,{useState} from 'react'
+import B from './B';
+
+
+//jitni baar component render ho raha hai utni baar B component render ho raha hai
+function UseCallbackExample() {
+    const [add,setAdd]=useState(0);
+    const [sub,setSub]=useState(50);
+  return (
+    <div>
+        <h2>UseCallbackExample</h2>
+        <B></B>
+        <h3>{add}</h3>
+        <button onClick={()=>setAdd(add+1)}>Addition</button>
+        <h3>{sub}</h3>
+        <button onClick={()=>setSub(sub-1)}>Subtraction</button>
+  
+    </div>
+  )
+}
+
+export default UseCallbackExample
+
+import React from 'react'
+//suppose b component mai large code ho to baar barr code run hoga--rest api hai 
+
+function B() {
+    console.log("B component")
+  return (
+    <div>B Component</div>
+  )
+}
+
+export default B;
+====
+all component ko memo mai wrap karna hai ----whole component is weapped in memo().
+ek hi bar component render ho raha hai
+
+import React,{memo} from 'react'
+//suppose b component mai large code ho to baar barr code run hoga--rest api hai 
+
+function B() {
+    console.log("B component")
+  return (
+    <div>B Component</div>
+  )
+}
+
+export default memo(B);
+====================
+
+import React,{useState} from 'react'
+import B from './B';
+
+
+//jitni baar component render ho raha hai utni baar B component render ho raha hai
+function UseCallbackExample() {
+    const [add,setAdd]=useState(0);
+    const [sub,setSub]=useState(50);
+    function fun()
+    {
+        //function bhi as props send hota hai
+
+    }
+  return (
+    <div>
+        <h2>UseCallbackExample</h2>
+        /*if we send function as a props to a component then component rerendering starts*/
+        <B data={fun}></B>
+        <h3>{add}</h3>
+        <button onClick={()=>setAdd(add+1)}>Addition</button>
+        <h3>{sub}</h3>
+        <button onClick={()=>setSub(sub-1)}>Subtraction</button>
+  
+    </div>
+  )
+}
+
+export default UseCallbackExample
+
+import React,{memo} from 'react'
+//suppose b component mai large code ho to baar barr code run hoga--rest api hai 
+//array desctructuring
+function B({fun}) {
+    console.log("B component")
+  return (
+    <div>B Component</div>
+  )
+}
+
+export default memo(B);
+
+Props send as a functional component --- to B component
+import React,{useState,useCallback} from 'react'
+import B from './B';
+
+//jitni baar component render ho raha hai utni baar B component render ho raha hai
+function UseCallbackExample() {
+    const [add,setAdd]=useState(0);
+    const [sub,setSub]=useState(50);
+    const temfun=useCallback(function fun()
+    {
+        //function bhi as props send hota hai
+
+    },[sub])//single time executes  -sub click 
+  return (
+    <div>
+        <h2>UseCallbackExample</h2>
+        {/* /*if we send function as a props to a component then component rerendering starts*/ }
+        <B data={temfun}></B>
+        <h3>{add}</h3>
+        <button onClick={()=>setAdd(add+1)}>Addition</button>
+        <h3>{sub}</h3>
+        <button onClick={()=>setSub(sub-1)}>Subtraction</button>
+  
+    </div>
+  )
+}
+
+export default UseCallbackExample
+
+import React from 'react';
+// import UseMemoExample from './UseMemoExample';
+import UseCallbackExample from './UseCallbackExample';
+
+function App() {
+  return(
+  // <UseMemoExample></UseMemoExample>
+  <UseCallbackExample></UseCallbackExample>
+  )
+}
+
+export default App
+
+Lazy Loading-
+NASA Earth Observatory - Home  ---save imgae
+ LazyLoading.js
+ import React from 'react'
+
+function LazyLoading() {
+  return (
+    <div>
+        <h1>LazyLoading </h1>
+        <img src="https://eoimages.gsfc.nasa.gov/images/imagerecords/154000/154448/bazaruto_oli2_20240803.jpg">
+        </img>
+
+        <p>Today’s story is the answer to the June 2025 puzzler.
+
+Off the coast of East Africa, the Bazaruto Archipelago extends like a thumb into the western Indian Ocean. The surrounding waters exhibit an array of patterns as currents, waves, and tides have shaped and reshaped the area’s sand flats. The islands and their surrounding waters are part of the 1,430-square-kilometer (550-square-mile) Bazaruto Archipelago National Park.
+
+The archipelago is composed of five islands that lie up to 20 kilometers (12 miles) from mainland Mozambique. The largest, Ilha do Bazaruto, spans about 120 square kilometers (46 square miles), while the smallest, Ilha Bangue, covers just 5 hectares (12 acres). When tides are at their lowest, sand flats extending a kilometer or more from shore become temporarily exposed.
+
+The coasts in this area are mesotidal, meaning that the tidal range is generally between 2 and 4 meters. Some intertidal sandbanks were likely visible on August 3, 2024, when the OLI-2 (Operational Land Imager-2) on Landsat 9 captured this image. Below the water’s surface, areas of sand, seagrass meadows, coral reefs, and other shallow marine areas appear as shades of tan, green, and turquoise; deeper waters are darker blue.
+
+The region’s tides produce strong currents between the islands. These currents redistribute sand, forming deltas and carving deep channels. Sandy features are less visible along the islands’ seaward side, particularly east of Bazaruto, where the water is deeper and waves prevent tidal flats from forming.
+        </p>
+         <img src="https://eoimages.gsfc.nasa.gov/images/imagerecords/154000/154448/bazaruto_oli2_20240803.jpg">
+        </img>
+ <img src="https://eoimages.gsfc.nasa.gov/images/imagerecords/154000/154448/bazaruto_oli2_20240803.jpg">
+        </img>
+ <img src="https://eoimages.gsfc.nasa.gov/images/imagerecords/154000/154448/bazaruto_oli2_20240803.jpg">
+        </img>
+
+        </div>
+  )
+}
+
+export default LazyLoading
+
+App.js
+import React from 'react';
+// import LazyLoading from './LazyLoading';
+import { Suspense } from 'react';
+const Lazy=React.lazy(()=>import('./LazyLoading'))
+
+function App() {
+  <h1>Welcome to App</h1>
+  return(
+  //child component load nahi hota hai tab tak fallbacj ka msg show hona chahiye--
+  //Inspect-Network-  No throlling-3g Speed
+  <Suspense fallback={<div>Loading Data Please wait.... </div>}>
+  <Lazy></Lazy>
+  </Suspense>
+  )
+}
+
+export default App
+Interview Question-
+1.What is Lazy Loading
+2)How to implement  Lazy Loading in reactjs.write all steps.
+3)Explain following hooks
+  a.useCallback
+   b.useMemo
+
+4)Explain difference between useCallback and useMemo.
+useContex and contextAPi---- props dilling problem
+
+
+  App.js
+  A1.js
+
+  B1.js
+
+  C1.js
+
+  D1 .js
+
+  E1.js
+
+To send data from App component to E1 component directly 
+
+import React, { createContext } from 'react';
+import A1 from './A1';
+const data=createContext()
+const data1=createContext()
+function App() {
+ 
+const name="Rohit"
+const age=23
+  return(
+  <>
+  <data.Provider value={name}>
+    <data1.Provider value={age}>
+            <A1></A1>
+    </data1.Provider>
+  </data.Provider>
+
+  </>
+  )
+}
+
+export default App
+export {data,data1}
+
+A1.js
+import React from 'react'
+import B1 from './B1'
+function A1() {
+  return (
+    <div>
+        <B1></B1>
+    </div>
+    
+  )
+}
+
+export default A1
+
+B1.js
+import React from 'react'
+import C1 from './C1'
+
+function B1() {
+  return (
+    <div>
+
+        <C1></C1>
+    </div>
+  )
+}
+
+export default B1
+
+C1.js
+import React from 'react'
+import D1 from './D1'
+
+function C1() {
+  return (
+    <div>
+        <D1></D1>
+    </div>
+  )
+}
+
+export default C1
+
+D1.js
+import React from 'react'
+import E1 from './E1'
+
+function D1() {
+  return (
+    <div>
+        <E1></E1>
+    </div>
+  )
+}
+
+export default D1
+
+E1.js
+import React, { useContext } from 'react'
+import { data,data1 } from './App'
+
+function E1() {
+
+    const uname=useContext(data)
+    const age=useContext(data1)
+  return (
+    <div>
+      
+        <p>My Name is : {uname} and age:{age}</p>
+
+    </div>
+  )
+}
+
+export default E1
+
+
+
+
+
+

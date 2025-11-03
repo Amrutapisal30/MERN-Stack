@@ -1,0 +1,46 @@
+import React, { useState } from 'react'
+import './list.css'
+function List() {
+    const [list, setList] = useState([]);
+    const [input, setInput] = useState('');
+
+    const addList = (e) => {
+        e.preventDefault();
+        if (!input.trim()) return;
+        setList([...list, { text: input }]);
+        setInput('');
+    };
+
+    const removeList = (index) => {
+        setList(list.filter((_, i) => i !== index));
+    };
+
+    return (
+        <div className="container">
+            <div className='' id='box'>
+                <h1>Todo List</h1>
+
+                <form onSubmit={addList}>
+                    <input className='input-block w-100'
+                        type="text"
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        placeholder="Add a List"
+                    />&nbsp;&nbsp;
+                    <button className='btn btn-primary w-100' type="submit">Add</button>
+                </form>
+                <div  className='table ' id='trb'>
+                    {list.map((list, index) => (
+                        <tr key={index}>
+                            {list.text}&nbsp;&nbsp;
+                           <td><button className='btn btn-danger' onClick={() => removeList(index)}>Remove</button></td>
+                        </tr>
+                    ))}
+                  
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default List

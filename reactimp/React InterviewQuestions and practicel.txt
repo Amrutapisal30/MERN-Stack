@@ -1,0 +1,528 @@
+React js 
+index.html
+<body>
+ <div id="root">
+      <h1>Hello word</h1>
+      <p>This is para one</p>
+      <p>This is index page</p>
+    </div>
+</body>
+
+terminal-npm start
+=======================
+remove index.html code inside root
+index.js
+import React from "react";
+import ReactDom from 'react-dom'
+ReactDom.render(<h1>Hello world</h1>,document.getElementById("root"))
+
+=============================
+multiple elements put inside div elemnets- jsx
+import React from "react";
+import ReactDom from 'react-dom'
+ReactDom.render(
+                 <div>
+                 <h1>Hello world</h1>
+                 <p>this is para one</p>
+                 </div>,
+                  document.getElementById("root"))
+======================
+React fragements-
+
+import React from "react";
+import ReactDom from 'react-dom'
+ReactDom.render(
+                 <>
+                 <h1>Hello world</h1>
+                 <p>this is para one</p>
+                 </>,
+                  document.getElementById("root"))
+====================
+index.css- apply css to h1 and p-
+h1{
+  color:red;
+  background-color: yellow;
+  text-align: center;
+  font-family: monospace;
+}
+p{
+  color: blue;
+  font-size: 20px;
+  font-weight: 400;
+  font-style: italic;
+  text-align: center;
+}
+========================================
+practical task-
+1)Create new project -PracticelReacrProj
+2)delete unnecessary files from your project
+3)Render unordered list and ordered list from index.js file to index.html
+4)Apply some css to your content
+=============================
+index.js
+import React from "react";
+import ReactDom from 'react-dom'
+import './index.css'
+ReactDom.render(
+                 <>
+                 <h1>Hello world</h1>
+                 <p>this is para one</p>
+                 
+                 <h3>Fruites List</h3>
+                 <ul>
+                  <li>Orange</li>
+                  <li>Mango</li>
+                  <li>Apple</li>
+                  <li>Grapes</li>
+                 </ul>
+                 <h3>Vegetables List</h3>
+                 <ol>
+                  <li>Potatoes</li>
+                  <li>Cabbage</li>
+                  <li>Spinach</li>
+                  <li>Cucumber</li>
+                 </ol>
+
+                 </>,
+                  document.getElementById("root"))
+
+index.css
+h1{
+  color:red;
+  background-color: yellow;
+  text-align: center;
+  font-family: monospace;
+}
+p{
+  color: blue;
+  font-size: 20px;
+  font-weight: 400;
+  font-style: italic;
+  text-align: center;
+}
+ul{
+  color:white;
+  background-color: yellowgreen;
+  font-size: 40px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+ol{
+  color: white;
+  background-color: red;
+  font-size: 40px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+Jsx Expression-index.js
+import React from "react";
+import ReactDom from 'react-dom'
+import './index.css'
+var fname="JOHN"
+var city="Pune"
+var time=new Date().toLocaleTimeString()
+var d=new Date().toLocaleDateString()
+ReactDom.render(
+                 <>
+                 <h1>Hello world</h1>
+                 <h2>My Name is:{fname}</h2>
+                 <h2>City is :{city}</h2>
+                 <p>Today Date {d}</p>
+                 <p>Today Time {time}</p>
+                 <p>Random Number: {Math.random()}</p>
+ 
+ </>,
+                  document.getElementById("root"))
+
+Functional component-
+App.js
+import React from "react"
+//to create functional based component
+export default function App()
+{
+    return(
+        <>
+        <h1>This is App component</h1>
+        <p>This is Functional Based Component</p>
+        </>
+    )
+
+}
+
+In index.js
+import React from "react";
+import ReactDom from 'react-dom'
+import App from './App'
+
+ReactDom.render(
+                 <>
+                 <App></App>
+                
+                 </>,
+                  document.getElementById("root"))
+
+op-
+This is App component
+This is Functional Based Component
+Class based Component-
+Home.jsx
+//create class based component
+import React from "react";
+export default class Home extends React.Component
+{
+    render()
+    {
+        return(
+                <>
+                <h1>Jsx</h1>
+                <h1>Welcome to Home Page</h1>
+                <h1>This is class Based Component</h1>
+                </>
+                
+
+        )
+    }
+}
+
+App.js
+import React from "react"
+import Home from "./Home";
+//to create functional based component
+
+export default function App()
+{
+    return(
+        <>
+        <h1>This is App component</h1>
+        <p>This is Functional Based Component</p>
+        <hr></hr>
+        <Home></Home>
+        </>
+    )
+
+}
+
+Index.js
+import React from "react";
+import ReactDom from 'react-dom'
+import App from './App'
+
+ReactDom.render(
+                 <>
+                 <App></App>
+                
+                 </>,
+                  document.getElementById("root"))
+
+index.html
+<body>
+  <div id="root">
+    </div>
+   </body>
+Op-
+This is App component
+This is Functional Based Component
+
+Jsx
+Welcome to Home Page
+This is class Based Component
+
+Apply color using inline css-
+import React from "react"
+import Home from "./Home";
+//to create functional based component
+
+export default function App()
+{
+    return(
+        <>
+        <h1 style={{backgroundColor:'yellow',fontFamily:'monospace',color:'red'}}>This is App component</h1>
+        <p>This is Functional Based Component</p>
+        <hr></hr>
+        <Home></Home>
+        </>
+    )
+
+}
+
+Op-This is App component
+This is Functional Based Component
+
+Jsx
+Welcome to Home Page
+This is class Based Component
+
+App.css
+.c1
+{
+    color:blue;
+    font-size: 20px;
+    font-weight: 300;
+}
+
+
+App.js
+import React from "react"
+import Home from "./Home";
+import './App.css'
+//to create functional based component
+
+export default function App()
+{
+    return(
+        <>
+        <h1 style={{backgroundColor:'yellow',fontFamily:'monospace',color:'red'}}>This is App component</h1>
+        <p className="c1">This is Functional Based Component</p>
+        <hr></hr>
+        <Home></Home>
+        </>
+    )
+
+}
+Op-
+This is App component
+This is Functional Based Component
+
+Jsx
+Welcome to Home Page
+This is class Based Component
+
+App.js-
+import React from "react"
+import Home from "./Home";
+import './App.css'
+//to create functional based component
+
+export default function App()
+{
+   var  student={
+        name:"john",
+        age:23
+    }
+    return(
+        <>
+        <h1 style={{backgroundColor:'yellow',fontFamily:'monospace',color:'red'}}>This is App component</h1>
+        <p className="c1">This is Functional Based Component</p>
+        <p>Student Name:- {student.name}</p>
+        <p>Student Name:- {student.age}</p>
+
+        <hr></hr>
+        <Home></Home>
+        </>
+    )
+
+}
+/*
+Task-
+student---- functional based component--- student object
+employee--- class based coponent---- employee object----empno,ename,sal,deptno
+
+*/
+
+Student.jsx
+import React from "react";
+function Student()
+{
+    var student={
+        name:"john",
+        age:23,
+        city:"Nagpur"
+    }
+    return(
+        <>
+        <h3 style={{color:'red'}}>Function Based Component</h3>
+        Student Name: {student.name}
+        <br></br>
+        Student Age: {student.age}
+        <br></br>
+        Student City: {student.name}
+        <br></br>
+        </>
+    )
+   
+}
+export default Student;
+
+Employee.jsx
+import React from "react";
+export default class Employee extends React.Component{
+    render()
+    {
+        var employee={
+            empno:10,
+            ename:"Hrushikesh",
+            sal:"50000",
+            deptno:"CSE --02"
+        }
+        return(
+            <>
+            <h3 style={{color:'blue'}}>Class Based Component</h3>
+            Employee No :- {employee.empno}
+            <br></br>
+            Employee Name :- {employee.ename}
+            <br></br>
+            Employee salary :- {employee.sal}
+            <br></br>
+            Employee DepartmentNo :- {employee.deptno}
+            <br></br>
+            </>
+        )
+    }
+}
+
+App.js
+import React from "react"
+import Home from "./Home";
+import Student from "./Student";
+import Employee from "./Employee";
+import './App.css'
+//to create functional based component
+
+export default function App()
+{
+   var  student={
+        name:"john",
+        age:23
+    }
+    return(
+        <>
+        <h1 style={{backgroundColor:'yellow',fontFamily:'monospace',color:'red'}}>This is App component</h1>
+        <p className="c1">This is Functional Based Component</p>
+        <p>Student Name:- {student.name}</p>
+        <p>Student Name:- {student.age}</p>
+
+        <hr></hr>
+        <Home></Home>
+        <hr></hr>
+        <Student></Student>
+        <hr></hr>
+        <Employee></Employee>
+        </>
+    )
+
+}
+Propes in Reactjs-
+Studentp.js
+function Studentp(Propes)
+{
+    console.log(Propes.name)
+    return(
+        <div>
+            <h1>Student Component</h1>
+        </div>
+    )
+}
+export default Studentp
+
+App.js
+import React from "react"
+
+import Studentp from "./Studentp"
+import './App.css'
+
+export default function App()
+{
+    return(
+    <div>
+     <h1>Propes in React</h1>
+     <Studentp name={"anil"}/>
+     </div>
+    )
+
+}
+
+
+Studentp.js
+function Studentp(Propes)
+{
+    console.log(Propes.name)
+    return(
+        <div>
+            <h1>Student Component</h1>
+            <h1>Hello {Propes.name}</h1>
+        </div>
+    )
+}
+export default Studentp
+App.js
+import React from "react"
+
+import Studentp from "./Studentp"
+import './App.css'
+
+export default function App()
+{
+    return(
+    <div>
+     <h1>Propes in React</h1>
+     <Studentp name={"anil"}/>
+     <Studentp name={"peter"}/>
+     <Studentp name={"priti"}/>
+
+     </div>
+    )
+
+}
+
+App.js
+import React from "react"
+
+import Studentp from "./Studentp"
+import './App.css'
+
+export default function App()
+{
+    return(
+    <div>
+     <h1>Propes in React</h1>
+     <Studentp name={"anil"} email="anil@test.com"/>
+     <Studentp name={"peter"} email="peter@test.com"/>
+     <Studentp name={"priti"} email="pritu@test.com"/>
+
+     </div>
+    )
+
+}
+
+
+Studentp.js
+function Studentp(Propes)
+{
+    console.log(Propes)
+    return(
+        <div style={{backgroundColor:"skyblue",margin:10}}>
+            <h1>Hello {Propes.name}</h1>
+            <h1>Email {Propes.email}</h1>
+
+        </div>
+    )
+}
+export default Studentp
+
+output-
+Propes in React
+Hello anil
+Email anil@test.com
+Hello peter
+Email peter@test.com
+Hello priti
+Email pritu@test.com
+App.js
+ <Studentp name={"anil"} email="anil@test.com" other={{address:"delhi",mobile:"000"}}/>
+     <Studentp name={"peter"} email="peter@test.com" other={{address:"noida",mobile:"111"}}/>
+     <Studentp name={"priti"} email="pritu@test.com" other={{address:"punjab",mobile:"222"}}/>
+
+
+Student.js
+function Studentp(Propes)
+{
+    console.log(Propes)
+    return(
+        <div style={{backgroundColor:"skyblue",margin:10}}>
+            <h1>Hello {Propes.name}</h1>
+            <h1>Email {Propes.email}</h1>
+            <h4>Address:{Propes.other.address}</h4>
+
+        </div>
+    )
+}
+export default Studentp
+

@@ -1,0 +1,16 @@
+React Project-
+
+Here are some basic ReactJS exercises for beginners12:
+1)Create a React component that displays your name and a brief message about yourself.
+
+2)Create a to-do list application with add and delete functionality.
+
+3)Create a weather app that fetches data from a weather API and displays the current temperature and 
+weather conditions for a specific location.
+
+4)Build a search filter in React.
+5)Build an accordion in React.
+6)Create an image slider using React JS.
+7)Create a checklist in React.
+8)Create a simple login form in React.
+9)Print data from REST API.

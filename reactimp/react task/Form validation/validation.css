@@ -1,0 +1,13 @@
+#form{
+margin: 0% 30%;
+}
+
+form{
+    width: 50%;
+    align-items: center;
+}
+
+button{
+    width: 100%;
+    opacity:calc(70%);
+}

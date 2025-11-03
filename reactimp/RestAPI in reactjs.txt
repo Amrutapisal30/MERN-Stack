@@ -1,0 +1,435 @@
+Get api calling
+import React,{useEffect, useState} from 'react'
+import axios from 'axios'
+
+function Apidata() {
+    const[data,setData]=useState([]);  //multiple object array
+    useEffect(()=>{
+        axios.get("https://jsonplaceholder.typicode.com/comments")
+        .then((response)=>
+        {
+                 console.log(response)
+                 setData(response.data)
+        })
+    })
+  return (
+<>
+<h1>Api calling data</h1>
+<table className='table table-bordered'>
+    {
+        data.map((e)=>
+        {
+            return(
+                <>
+                <tr>
+                    <td>{e.postId}</td>
+                    <td>{e.name}</td>
+                    <td>{e.email}</td>
+                    <td>{e.body}</td>
+                </tr>
+                </>
+            )
+        })
+    }
+</table>
+</>
+  )
+}
+
+export default Apidata
+Create a two Button and calls Api ipost and comment without using useEffect Hook
+import React,{useEffect, useState} from 'react'
+import axios from 'axios'
+
+function Apidata() {
+    const[data,setData]=useState([]);  //multiple object array
+    const[pdata,setPdata]=useState([]);
+    // useEffect(()=>{
+    //     axios.get("https://jsonplaceholder.typicode.com/comments")
+    //     .then((response)=>
+    //     {
+    //              console.log(response)
+    //              setData(response.data)
+    //     })
+    // },[])
+    const clickHandler=()=>
+    {
+        axios.get("https://jsonplaceholder.typicode.com/comments")
+            .then((response)=>
+            {
+                     console.log(response)
+                     setData(response.data)
+            })
+    }
+    const getData=()=>
+        {
+            axios.get("https://jsonplaceholder.typicode.com/posts")
+                .then((response)=>
+                {
+                         console.log(response)
+                         setPdata(response.data)
+                })
+        }
+  return (
+<>
+<h1>Api calling data</h1>
+<button className='btn btn-success' onClick={clickHandler}>Get Comment Data</button>&nbsp;&nbsp;
+<button className='btn btn-success' onClick={getData}>Get Albums Data</button><br></br><br></br>
+<table className='table table-bordered'>
+    {
+        data.map((e)=>
+        {
+            return(
+                <>
+                <tr>
+                    <td>{e.postId}</td>
+                    <td>{e.name}</td>
+                    <td>{e.email}</td>
+                    <td>{e.body}</td>
+                </tr>
+                </>
+            )
+        })
+    }
+</table>
+
+<table className='table table-bordered'>
+    {
+        pdata.map((e)=>
+        {
+            return(
+                <>
+                <tr>
+                    <td>{e.userId}</td>
+                    <td>{e.title}</td>
+                    <td>{e.body}</td>
+                </tr>
+                </>
+            )
+        })
+    }
+</table>
+
+</>
+  )
+}
+
+export default Apidata
+Interview question?
+1)what is rest api?
+2)how to create call api in react application
+3)what is axios library?
+4)what are different types of api methods in axios library?
+To Accept data from textbox and display that data in console  without using post api
+
+import React, { useState } from 'react'
+
+function PostData() {
+    const [data,setData]=useState({
+        id:'',
+        username:'',
+        email:'',
+        phone:''
+    })
+    function txtHandler(e)
+    {
+        setData({...data,[e.target.name]:e.target.value})
+    }
+    function submitHandler(e)
+    {
+        e.preventDefault()
+        console.log(data)
+    }
+  return (
+  <>
+  <form onSubmit={submitHandler}>
+  <input type="text" name="id" onChange={txtHandler}></input>
+  <input type="text" name="username" onChange={txtHandler}></input>
+  <input type="text"  name="email" onChange={txtHandler}></input>
+  <input type="text" name="phone" onChange={txtHandler}></input>
+  <button type="submit">Submit post</button>
+  </form>
+  </>
+  )
+}
+
+export default PostData
+import React, { useState } from 'react'
+import axios from 'axios'
+
+function PostData() {
+    const [data,setData]=useState({
+        id:'',
+        username:'',
+        email:'',
+        phone:''
+    })
+    function txtHandler(e)
+    {
+        setData({...data,[e.target.name]:e.target.value})
+    }
+    function submitHandler(e)
+    {
+        e.preventDefault()
+        //console.log(data)
+        axios.post("https://jsonplaceholder.typicode.com/users",data).then((response)=>
+        {
+            console.log(response)
+        })
+    }
+  return (
+  <>
+  <form onSubmit={submitHandler}>
+  <input type="text" name="id" onChange={txtHandler}></input>
+  <input type="text" name="username" onChange={txtHandler}></input>
+  <input type="text"  name="email" onChange={txtHandler}></input>
+  <input type="text" name="phone" onChange={txtHandler}></input>
+  <button type="submit">Submit post</button>
+  </form>
+  </>
+  )
+}
+
+export default PostData
+
+open console window and show data option on it.
+Suppose aap ne text box mai data enter kiya wo console window pai data mai apki show ho jayega.
+
+Get a api add data and display it in table format and insert new data in text box and after click on text box add it in table
+import React, { useEffect, useState } from 'react'
+import axios from 'axios'
+
+function GetPost() {
+    const [data,setData]=useState({
+        id:'',
+        username:'',
+        email:'',
+        phone:''
+    })
+    //all data ko stor karane ke liye array ka state used--all data get kiya ki info mai stored karna
+    const[info,setInfo]=useState([])
+
+    function txtHandler(e)
+    {
+        setData({...data,[e.target.name]:e.target.value})//all text box data is saved in setdata
+    }
+    useEffect(()=>
+    {
+        axios.get("https://jsonplaceholder.typicode.com/users").then((response)=>
+        {
+            console.log(response.data)
+            setInfo(response.data)
+        })
+    },[])
+    function submitHandler(e)
+    {
+        e.preventDefault()
+        //console.log(data)
+        axios.post("https://jsonplaceholder.typicode.com/users",data).then((response)=>
+        {
+            //console.log(response)---text box ka data console pe show kiya
+            //add text box data to setinfo
+            setInfo([...info,{...data}])//data-mai text box la data and info mai new data(get api data)merge
+        })
+    }
+  return (
+    <>
+    <form onSubmit={submitHandler}>
+  <input type="text" name="id" onChange={txtHandler}></input>
+  <input type="text" name="username" onChange={txtHandler}></input>
+  <input type="text"  name="email" onChange={txtHandler}></input>
+  <input type="text" name="phone" onChange={txtHandler}></input>
+  <button type="submit">Submit post</button>
+  </form>
+  <table>
+    {
+        info.map((e)=>
+        {
+            return(<>
+            <tr>
+                <td>{e.id}</td>
+                <td>{e.username}</td>
+                <td>{e.emai}</td>
+                <td>{e.phone}</td>
+            </tr>
+            </>)
+        })
+    }
+  </table>
+  </>
+
+  )
+}
+
+export default GetPost
+
+output-
+111           abc    abc@gmail.com   6789 
+Top of Form
+Submit post
+Bottom of Form
+1
+Bret
+
+1-770-736-8031 x56442
+2
+Antonette
+
+010-692-6593 x09125
+3
+Samantha
+
+1-463-123-4447
+4
+Karianne
+
+493-170-9623 x156
+5
+Kamren
+
+(254)954-1289
+6
+Leopoldo_Corkery
+
+1-477-935-8478 x6430
+7
+Elwyn.Skiles
+
+210.067.6132
+8
+Maxime_Nienow
+
+586.493.6943 x140
+9
+Delphine
+
+(775)976-6794 x41206
+10
+Moriah.Stanton
+
+024-648-3804
+111
+abc
+
+789
+111
+abc
+
+789
+111
+abc
+
+789
+
+Interview question
+1)how to post data in rest api using axios library .write proper syntax.
+2)write one Example of get and post rest api method.
+Put record- update
+import React, { useState ,useEffect} from 'react'
+import axios from 'axios'
+
+function PutApiExample() {
+    const [data,setData]=useState({
+        id:'',
+        username:'',
+        email:'',
+        phone:''
+    })
+    function txtHandler(e)
+    {
+        setData({...data,[e.target.name]:e.target.value})
+    }
+    useEffect(()=>
+    {
+        axios.get("https://jsonplaceholder.typicode.com/users").then((response)=>
+        {
+            console.log(response.data);
+        })
+    })
+ 
+    function updateHandler(e)
+    {    
+        e.preventDefault();                                                //{id}
+       axios.put("https://jsonplaceholder.typicode.com/users/1",data).then((response)=>{
+        console.log(response.data)  //respone shows  change kiya huva data show
+       })
+    }
+   
+  return (
+  <>
+  <h1>PutDelete Method</h1>
+  <form >
+  <input type="text" name="id" onChange={txtHandler}></input>
+  <input type="text" name="username" onChange={txtHandler}></input>
+  <input type="text"  name="email" onChange={txtHandler}></input>
+  <input type="text" name="phone" onChange={txtHandler}></input>
+  <button type="submit" className='btn btn-success' onClick={updateHandler}>Update User</button>
+  </form>
+  </>
+  )
+}
+
+export default PutApiExample
+op-update username ,email and phone no values
+
+
+Delete records-
+import React, { useState ,useEffect} from 'react'
+import axios from 'axios'
+
+function PutApiExample() {
+    const [data,setData]=useState({
+        id:'',
+        username:'',
+        email:'',
+        phone:''
+    })
+    function txtHandler(e)
+    {
+        setData({...data,[e.target.name]:e.target.value})
+    }
+    useEffect(()=>
+    {
+        axios.get("https://jsonplaceholder.typicode.com/users").then((response)=>
+        {
+            console.log(response.data);
+        })
+    })
+ 
+    function updateHandler(e)
+    {    
+        e.preventDefault();                                                //{id}
+       axios.put("https://jsonplaceholder.typicode.com/users/1",data).then((response)=>{
+        console.log(response.data)  //respone shows  change kiya huva data show
+       })
+    }
+   
+    function deleteHandler(e)
+    {    
+        e.preventDefault();                                                //{id}
+       axios.delete("https://jsonplaceholder.typicode.com/users/1",data).then((response)=>{
+        console.log("record deleted")  //respone shows  change kiya huva data show
+       })
+    }
+
+  return (
+  <>
+  <h1>PutDelete Method</h1>
+  <form >
+  <input type="text" name="id" onChange={txtHandler}></input>
+  <input type="text" name="username" onChange={txtHandler}></input>
+  <input type="text"  name="email" onChange={txtHandler}></input>
+  <input type="text" name="phone" onChange={txtHandler}></input>
+  <button type="submit" className='btn btn-success' onClick={updateHandler}>Update User</button>
+  <button type="submit" className='btn btn-success' onClick={deleteHandler}>DeleteUser</button>
+
+  </form>
+  </>
+  )
+}
+
+export default PutApiExample
+
+
+
+

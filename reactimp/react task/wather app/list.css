@@ -1,0 +1,20 @@
+#box{
+    margin:5% 20%;
+    border: 2px solid black;
+}
+
+form{
+    margin:3% 2% ;
+}
+
+ul{
+    align-items: center;
+}
+
+#trb{
+    padding:0 30%;
+}
+
+input{
+    height: 40px;
+}

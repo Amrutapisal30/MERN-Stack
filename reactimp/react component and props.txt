@@ -1,0 +1,191 @@
+Components are like functions that return HTML elements.
+
+React Components
+Components are independent and reusable bits of code. They serve the same purpose as JavaScript functions, but work in isolation and return HTML.
+
+Components come in two types, Class components and Function components, in this tutorial we will concentrate on Function componentsCreate Your First Component
+When creating a React component, the component's name MUST start with an upper case letter.
+
+Class Component
+A class component must include the extends React.Component statement. This statement creates an inheritance to React.Component, and gives your component access to React.Component's functions.
+
+The component also requires a render() method, this method returns HTML.
+
+Example
+Get your own React.js Server
+Create a Class component called Car
+
+class Car extends React.Component {
+  render() {
+    return <h2>Hi, I am a Car!</h2>;
+  }
+}
+Function Component
+Here is the same example as above, but created using a Function component instead.
+
+A Function component also returns HTML, and behaves much the same way as a Class component, but Function components can be written using much less code, are easier to understand, and will be preferred in this tutorial.
+
+Example
+Create a Function component called Car
+
+function Car() {
+  return <h2>Hi, I am a Car!</h2>;
+}
+============================
+Props-
+
+Props are arguments passed into React components.
+
+Props are passed to components via HTML attributes.
+
+props stands for properties.
+
+What are props?
+We know that everything in ReactJS is a component and to pass in data to these components, props are used. Whenever we call child components from parents we can pass data as props. This helps the parent component communicate with the child.
+
+Although passing in props like this is great, it surely lacks flexibility in an application. For example, we cannot let the child communicate with the parent in this way. This, nonetheless, can be done by passing methods as props in ReactJS. 
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+
+// Parent Component
+class Parent extends React.Component{
+	render(){
+		return(
+				<div>
+					<h2>You are inside Parent Component</h2>
+					<Child name="User" userId = "5555"/>
+				</div>
+			);
+	}
+}
+
+// Child Component
+class Child extends React.Component{
+	render(){
+		return(
+				<div>
+					<h2>Hello, {this.props.name}</h2>
+					<h3>You are inside Child Component</h3>
+					<h3>Your user id is: {this.props.userId}</h3>
+				</div>
+			);
+	}
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+<React.StrictMode>
+	<Parent/>
+</React.StrictMode>
+);
+
+
+React hook ---useState
+Increment and decrement counter
+import React ,{useState}from 'react'
+function Increment() {
+    const[count,setCount]=useState(0)
+    
+    const inc=()=>
+    {
+        setCount(count+1)
+    }
+    const dec=()=>
+    {
+       setCount(count-1)
+    }
+  return (
+<>
+<h1>{count}</h1>
+<button onClick={inc}>Increment</button>
+<button onClick={dec}>Decrement</button>
+</>
+  )
+}
+export default Increment
+
+Hooks.js
+import React,{useState} from 'react'
+
+function Hooks() {
+    const [txt,setTxt]=useState("Hello");
+    const txtHandler=()=>
+    {
+        setTxt("welcome");
+    }
+//  function changeData(e)
+//  {
+//     setTxt(e.target.value)
+//  }
+  return ( 
+  <>
+  <h1>{txt}</h1>
+  <input type="text" onChange={(e)=>setTxt(e.target.value)} placeholder="Enter Text ...."></input>
+  <button onClick={txtHandler}>Submit</button>
+  </>
+  )
+}
+export default Hooks
+calculator.js- add,sub,mul,div
+import React, { useState } from 'react'
+function Calculator() {
+     const[txt1,setTxt1]=useState()
+     const[txt2,setTxt2]=useState()
+     const[result,setResult]=useState(null)
+     const addHander=()=>{
+           setResult(Number(txt1)+Number(txt2))
+     }
+     const subHandler=()=>{
+            setResult(Number(txt1)-Number(txt2))
+     }
+     const mulHandler=()=>{
+            setResult(Number(txt1)*Number(txt2))
+     }
+    const divHandler=()=>{
+           setResult(Number(txt1)/Number(txt2))
+     }
+  return (
+    <>
+    <h1>Simple Calulator</h1>
+    <h1>{result}</h1>
+    <input type="text" placeholder='Enter First Number' onChange={(e)=>setTxt1(e.target.value)}></input><br></br><br></br>
+    <input type="text" placeholder='Enter Second Number' onChange={(e)=>setTxt2(e.target.value)}></input><br></br><br></br>
+    <button onClick={addHander}>Addition</button>
+    <button onClick={subHandler}>Subtraction</button>
+    <button onClick={mulHandler}>Multiplication</button>
+    <button onClick={divHandler}>Division</button>
+    </>
+  )
+}
+
+export default Calculator
+
+Digitalclock.js
+import React, { useState } from 'react'
+
+function DigitalClock() {
+    let t=new Date().toLocaleTimeString()
+    let d=new Date().toLocaleDateString()
+    const [time,setTime]=useState(t)
+    const [date,setDate]=useState(d)
+    function updateTime()
+    {
+        t=new Date().toLocaleTimeString();
+        setTime(t)
+    }
+    setInterval(updateTime,1000)
+
+  return (
+    <>
+      <h1>DigitalClock</h1>
+    <div style={{border:'2px solid black',margin:'auto',width:'500px',height:'300px'}}>
+  
+        <h1>Current Date:{date}</h1> <br></br>
+        <h1> Current Time:  {time} </h1>
+    </div>
+     </>
+  )
+}
+export default DigitalClock
+
+

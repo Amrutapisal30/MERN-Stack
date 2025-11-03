@@ -1,0 +1,116 @@
+import React,{useState} from 'react'
+
+export default function StateExample()
+ {
+    
+ //const[variableName,function]=useState(default value);
+ {/*const [txt,setText]=useState();
+  //txt=john
+
+ const[count,setCount]=useState(0);*/}
+{/*
+ function txthandler()
+ {
+    //txt="Blake";-----Wrong
+    setText("Blake");//if state changed component rerender
+ }*/}
+ {/*function countHandler()
+ {
+    if(count<=0)
+    {
+       setCount(0);
+    }
+    else
+    {
+        setCount(count-1);
+    }
+
+ }
+*/}
+
+    const[text,setText]=useState();
+    const [length1,setLength]=useState(0);//count the length
+    const [char,setChar]=useState(0); //count the character
+
+    function handleChange(event)
+      {
+          setText(event.target.value); //text taking form input box
+      }
+
+    function convertToUpperCase()
+    {
+        setText(text.toUpperCase());
+    }
+    function convertToLowerCase()
+    {
+       setText(text.toLowerCase());
+    }
+    function clearClick()
+    {
+      setText('');
+    }
+    function removeSpaceClick()
+    {
+      setText(text.replace(/\s+/g,' ').trim());
+    }
+    function length()
+    {
+      setLength(text.length);
+    }
+    function copyText()
+    {
+      navigator.clipboard.writeText(text);
+    }
+    function character()
+    {
+      const characters=text.trim().split(/\s+/).filter(w=>w.length > 0);
+      setChar(characters.length);
+    }
+
+  return (
+    <>
+    {/* <h1>State Example</h1>
+    <button className='btn btn-primary mx-4' onClick={txthandler}>Click Me</button>
+
+    <button className='btn btn-primary mx-4' onClick={(e)=>setText("Martin")}>change state</button>
+
+    <button className='btn btn-primary mx-4'onClick={(e)=>setCount(count+1)}>Increase Count</button>
+    <button className='btn btn-primary mx-4' onClick={(e)=>countHandler(count-1)}>Decrease Count</button>
+    <h3 className='text-center'>{txt}</h3>
+    <h3 className='text-center'>{count}</h3>
+      */}
+     {/* <div>
+        <textarea value={text} onChange={handleTextChange}></textarea>
+        <button onClick={handleUppercaseClick}>UpperCase</button>
+        <button onClick={handleLowercaseClick}>LowerCase</button>
+        <p>Converted Text:{convertedText}</p>
+     </div> */}
+
+     <div className='mx-auto border my-5 border-dark p-4 text-center' style={{width:"50%",backgroundImage:"linear-gradient(to bottom right,ligthBlue,white,lightBlue)",boxShadow:"1px 1px 1px 1px"}}>
+
+      <h2 className='pb-3 bg-success text-light p-2 rounded'>TEXT</h2>
+      <label htmlFor="" className='mx-2 fs-4 p-4'>Enter text here:</label><input type="text" className='fs-5' value={text} onChange={handleChange} />
+      <br /> <br />
+      
+
+        <button className='btn btn-dark max-4 p-2 m-1' onClick={convertToUpperCase}>UpperCase</button>
+        <button className='btn btn-dark max-4 p-2 m-1' onClick={convertToLowerCase}>LowerCase</button>
+        <button className='btn btn-dark max-4 p-2 m-1' onClick={clearClick}>Clear Text</button>
+        <button className='btn btn-dark max-4 p-2 m-1' onClick={removeSpaceClick}>Remove extra Space</button>
+        <button className='btn btn-dark max-4 p-2 m-1' onClick={length}>Count Length</button>
+        <button className='btn btn-dark mar-4 p-2 m-1' onClick={copyText}>Copy Text</button>
+        <button className='btn btn-dark max-4 p-2 m-1' onClick={character}>Count Character</button>
+
+        <br /><br />
+        <div style={{textAlign:"justify",textAlign:"center"}}>
+         <h5><b>Word:</b>{text}</h5>
+         <h5><b>Length count (with space):</b>{length1}</h5>
+         <h5><b>words count:</b>{char}</h5>
+
+        </div>
+     </div>
+    </>
+  )
+ }
+ 
+
