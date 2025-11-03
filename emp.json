@@ -1,0 +1,33 @@
+[
+    {
+          "id":101,
+          "name":"john",
+          "dep":"comp",
+          "sal":45000
+    },
+    {
+           "id":102,
+          "name":"blake",
+          "dep":"ENTC",
+          "sal":34000
+    },
+    {
+          "id":103,
+          "name":"martin",
+          "dep":"marketing",
+          "sal":23000
+    },
+       {
+          "id":104,
+          "name":"yash",
+          "dep":"comp",
+          "sal":53000
+    },
+     {
+          "id":105,
+          "name":"anuj",
+          "dep":"marketing",
+          "sal":53000
+    }
+ 
+]
